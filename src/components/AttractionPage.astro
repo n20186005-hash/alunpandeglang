@@ -2,13 +2,16 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
+import { coast } from "../data/coastal-guide";
 import { attractions, nearbyPath, type Language } from "../data/nearby";
 
 const { lang, place } = Astro.props as { lang: Language; place: typeof attractions[number] };
 const t = (id: string, en: string) => lang === "id" ? id : en;
 const copy = place[lang];
+const detail = coast[place.slug];
+const local = (value: readonly [string, string]) => value[lang === "id" ? 0 : 1];
 const path = nearbyPath(lang, place.slug);
-const placeQuery = encodeURIComponent(`${place.name}, ${place.location}, Pandeglang, Banten`);
+const placeQuery = encodeURIComponent(`${detail?.mapName ?? place.name}, ${place.location}, Pandeglang, Banten`);
 const mapQuery = place.coordinates ? encodeURIComponent(place.coordinates.join(",")) : placeQuery;
 const reviews = "https://www.google.com/maps/search/?api=1&query=" + placeQuery;
 const map = "https://www.google.com/maps/search/?api=1&query=" + mapQuery;
@@ -21,6 +24,7 @@ const faq = [
   [t("Kapan sebaiknya datang?", "When should I go?"), copy.timing],
   [t("Apa yang perlu disiapkan?", "What should I bring or arrange?"), copy.advice],
   [t("Di mana sebaiknya menginap?", "Where should I stay?"), copy.stay],
+  ...(detail?.faq.map(({ question, answer }) => [local(question), local(answer)]) ?? []),
 ];
 const schema = {
   "@context": "https://schema.org",
@@ -46,32 +50,51 @@ const schema = {
           <p class="section-intro">{copy.intro}</p>
           {place.notice && <p>{t("Balai taman nasional menerbitkan pengumuman penutupan Pulau Handeuleum pada 29 Oktober 2025. Cek status akses terbaru sebelum memesan perahu.", "The national park issued a closure notice for Handeuleum Island on 29 October 2025. Check current access before booking a boat.")} <a class="source-link" href={place.notice}>{t("Pengumuman Balai", "Park notice")} ↗</a></p>}
           {place.hours && <p>{place.hours}</p>}
-          <p><a class="source-link" href="#map">{t("Lokasi dan rute", "Location and directions")} ↗</a> · <a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
+          <p><a class="source-link" href="#map">{detail ? t(`Peta ${place.name}`, `Map of ${place.name}`) : t("Lokasi dan rute", "Location and directions")} ↗</a> · <a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
         </div>
         <figure>
           <img src={place.image} alt={place.name} fetchpriority="high" width="960" height="640" />
           <figcaption><a href={place.photoSource}>{t("Sumber foto", "Photo source")} ↗</a></figcaption>
         </figure>
       </section>
+      {detail && <section class="section info management" aria-labelledby="management-title">
+        <h2 class="section-title" id="management-title">{t(`Tentang ${place.name}`, `About ${place.name}`)}</h2>
+        <p>{local(detail.management)}</p>
+        <p><a class="source-link" href={detail.managementSource}>{t("Sumber informasi pengelolaan", "Source for management and access")} ↗</a></p>
+      </section>}
       <section class="section info">
         <h2 class="section-title">{t("Rencanakan kunjungan", "Plan your visit")}</h2>
-        <p>{copy.timing}</p>
-        <h3>{t("Tentang lokasi", "About the site")}</h3><p>{copy.feature}</p>
+        <p>{detail ? local(detail.practical) : copy.timing}</p>
+        <h3>{t("Yang menarik di lokasi", "What to look for")}</h3><p>{copy.feature}</p>
         <dl>
           <div><dt>{t("Lokasi", "Location")}</dt><dd>{place.location}, Pandeglang, Banten</dd></div>
-          <div><dt>{t("Waktu kunjungan", "When to visit")}</dt><dd>{copy.timing}</dd></div>
-          <div><dt>{t("Tiket dan akses", "Tickets and access")}</dt><dd>{copy.access}</dd></div>
+          {detail ? (
+            <div><dt>{t("Akses", "Access")}</dt><dd><a class="source-link" href="#map">{t(`Peta ${place.name}`, `Map of ${place.name}`)}</a></dd></div>
+          ) : <>
+            <div><dt>{t("Waktu kunjungan", "When to visit")}</dt><dd>{copy.timing}</dd></div>
+            <div><dt>{t("Tiket dan akses", "Tickets and access")}</dt><dd>{copy.access}</dd></div>
+          </>}
           {place.manager && <div><dt>{t("Pengelola", "Operator")}</dt><dd>{place.manager}</dd></div>}
         </dl>
         <p><a class="source-link" href={place.source}>{t("Informasi lokasi", "Visitor information source")} ↗</a></p>
+        {detail && <>
+          <h3>{place.hours ? t("Jam buka", "Opening hours") : t("Waktu kunjungan", "When to visit")}</h3><p>{copy.timing}</p>
+          <h3>{t("Tiket dan biaya", "Tickets and costs")}</h3><p>{copy.access}</p>
+        </>}
         <h3>{t("Cara menuju lokasi", "Getting there")}</h3><p>{copy.arrival}</p>
+        {detail && <p>{local(detail.transport)}</p>}
       </section>
       <section class="section info">
         <h2 class="section-title">{t("Daya tarik dan rute", "Highlights and route")}</h2>
+        {detail && <><h3>{t("Latar belakang dan pengalaman", "Background and experience")}</h3><p>{local(detail.experience)}</p></>}
         <h3>{t("Urutan kunjungan", "Suggested route")}</h3>
         <ol>{copy.route.map((step) => <li>{step}</li>)}</ol>
         <h3>{t("Persiapan dan aturan kunjungan", "What to bring and visitor rules")}</h3><p>{copy.advice}</p>
-        <h3>{t("Tips foto", "Photo ideas")}</h3><p>{copy.photo}</p>
+        <h3>{t("Tips foto", "Photo ideas")}</h3><p>{detail ? local(detail.photoTip) : copy.photo}</p>
+        {detail?.photos?.map(({ file, alt, source }) => <figure class="detail-photo">
+          <img src={`/images/nearby/${file}`} alt={local(alt)} width="750" height="500" loading="lazy" />
+          <figcaption>{local(alt)} · <a class="source-link" href={source}>{t("Sumber foto", "Photo source")} ↗</a></figcaption>
+        </figure>)}
         <h3>{t("Menginap", "Where to stay")}</h3><p>{copy.stay}</p>
         <h3>{t("Ulasan pengunjung", "Visitor reviews")}</h3><p><a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
       </section>
@@ -79,7 +102,7 @@ const schema = {
         <div>
           <h2 class="section-title">{t("Peta dan arah", "Map and directions")}</h2>
           <p class="section-intro">{place.name} · {place.location}, Pandeglang, Banten</p>
-          <a class="button-primary" href={map}>{t("Buka Google Maps", "Open Google Maps")} ↗</a>
+          <a class="button-primary" href={map}>{detail ? t(`Buka ${place.name} di Google Maps`, `Open ${place.name} in Google Maps`) : t("Buka Google Maps", "Open Google Maps")} ↗</a>
         </div>
         <div class="map-frame"><iframe title={`${t("Peta", "Map of")} ${place.name}`} src={mapEmbed} loading="lazy" width="600" height="450" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       </section>
@@ -102,6 +125,10 @@ const schema = {
   .detail-hero img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
   .detail-hero figcaption { font-size: .8rem; margin-top: .5rem; }
   .info { background: #fbf9f4; }
+  .management { background: var(--green-pale); }
+  .detail-photo { max-width: 44rem; margin: 1.5rem 0; }
+  .detail-photo img { width: 100%; height: auto; }
+  .detail-photo figcaption { font-size: .85rem; margin-top: .45rem; }
   .info p { max-width: 76ch; margin-top: .65rem; }
   .info h3 { margin-top: 1.4rem; font-size: 1.35rem; }
   .info dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 1rem; background: var(--green-pale); }
