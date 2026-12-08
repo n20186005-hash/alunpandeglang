@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { attractions, nearbyPath, type Language } from "../data/nearby";
+
+const { lang, place } = Astro.props as { lang: Language; place: typeof attractions[number] };
+const t = (id: string, en: string) => lang === "id" ? id : en;
+const copy = place[lang];
+const path = nearbyPath(lang, place.slug);
+const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${place.name}, ${place.location}, Pandeglang, Banten`);
+const mapEmbed = "https://maps.google.com/maps?output=embed&q=" + encodeURIComponent(`${place.name}, ${place.location}, Pandeglang, Banten`);
+const ratingsLabel = t("Lihat ulasan pengunjung di Google Maps", "See visitor reviews on Google Maps");
+const nearby = attractions.filter((other) => other.region === place.region && other.slug !== place.slug).slice(0, 4);
+const faq = [
+  [t("Di mana lokasinya?", "Where is it?"), copy.arrival],
+  [t("Apa yang bisa dilihat?", "What can I see there?"), copy.feature],
+  [t("Kapan sebaiknya datang?", "When should I go?"), copy.timing],
+  [t("Apa yang perlu disiapkan?", "What should I bring or arrange?"), copy.advice],
+  [t("Di mana sebaiknya menginap?", "Where should I stay?"), copy.stay],
+];
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  name: place.name,
+  description: copy.intro,
+  url: new URL(path, Astro.site).href,
+  image: new URL(place.image, Astro.site).href,
+  hasMap: map,
+  address: { "@type": "PostalAddress", addressLocality: place.location, addressRegion: "Banten", addressCountry: "ID" },
+};
+---
+<BaseLayout {lang} pathname={path} title={`${place.name} | ${t("Panduan wisata Pandeglang", "Pandeglang visitor guide")}`} description={copy.intro} image={place.image}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}></script>
+  <div class="site-shell">
+    <Header />
+    <main id="konten">
+      <section class="detail-hero section">
+        <div>
+          <a class="eyebrow" href={nearbyPath(lang)}>{t("Wisata sekitar", "Nearby attractions")} › {place.region}</a>
+          <h1 class="section-title">{place.name}</h1>
+          <p class="section-intro">{copy.intro}</p>
+          {place.notice && <p>{t("Balai taman nasional menerbitkan pengumuman penutupan Pulau Handeuleum pada 29 Oktober 2025. Cek status akses terbaru sebelum memesan perahu.", "The national park issued a closure notice for Handeuleum Island on 29 October 2025. Check current access before booking a boat.")} <a class="source-link" href={place.notice}>{t("Pengumuman Balai", "Park notice")} ↗</a></p>}
+          {place.hours && <p>{place.hours}</p>}
+          <p><a class="source-link" href="#map">{t("Lokasi dan rute", "Location and directions")} ↗</a> · <a class="source-link" href={map}>{ratingsLabel} ↗</a></p>
+        </div>
+        <figure>
+          <img src={place.image} alt={place.name} fetchpriority="high" width="960" height="640" />
+          <figcaption><a href={place.photoSource}>{t("Sumber foto", "Photo source")} ↗</a></figcaption>
+        </figure>
+      </section>
+      <section class="section info">
+        <h2 class="section-title">{t("Rencanakan kunjungan", "Plan your visit")}</h2>
+        <p>{copy.timing}</p>
+        <h3>{t("Tentang lokasi", "About the site")}</h3><p>{copy.feature}</p>
+        <dl>
+          <div><dt>{t("Lokasi", "Location")}</dt><dd>{place.location}, Pandeglang, Banten</dd></div>
+          <div><dt>{t("Waktu kunjungan", "When to visit")}</dt><dd>{copy.timing}</dd></div>
+          <div><dt>{t("Tiket dan akses", "Tickets and access")}</dt><dd>{copy.access}</dd></div>
+          {place.manager && <div><dt>{t("Pengelola", "Operator")}</dt><dd>{place.manager}</dd></div>}
+        </dl>
+        <p><a class="source-link" href={place.source}>{t("Informasi lokasi", "Visitor information source")} ↗</a></p>
+        <h3>{t("Cara menuju lokasi", "Getting there")}</h3><p>{copy.arrival}</p>
+      </section>
+      <section class="section info">
+        <h2 class="section-title">{t("Daya tarik dan rute", "Highlights and route")}</h2>
+        <h3>{t("Urutan kunjungan", "Suggested route")}</h3>
+        <ol>{copy.route.map((step) => <li>{step}</li>)}</ol>
+        <h3>{t("Persiapan dan aturan kunjungan", "What to bring and visitor rules")}</h3><p>{copy.advice}</p>
+        <h3>{t("Tips foto", "Photo ideas")}</h3><p>{copy.photo}</p>
+        <h3>{t("Menginap", "Where to stay")}</h3><p>{copy.stay}</p>
+        <h3>{t("Ulasan pengunjung", "Visitor reviews")}</h3><p><a class="source-link" href={map}>{ratingsLabel} ↗</a></p>
+      </section>
+      <section id="map" class="section map-section">
+        <div>
+          <h2 class="section-title">{t("Peta dan arah", "Map and directions")}</h2>
+          <p class="section-intro">{place.name} · {place.location}, Pandeglang, Banten</p>
+          <a class="button-primary" href={map}>{t("Buka Google Maps", "Open Google Maps")} ↗</a>
+        </div>
+        <div class="map-frame"><iframe title={`${t("Peta", "Map of")} ${place.name}`} src={mapEmbed} loading="lazy" width="600" height="450" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      </section>
+      <section class="section info">
+        <h2 class="section-title">{t("Pertanyaan umum", "Frequently asked questions")}</h2>
+        {faq.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}
+      </section>
+      <section class="section info">
+        <h2 class="section-title">{t("Lanjutkan perjalanan", "Continue exploring")}</h2>
+        <ul>{nearby.map((other) => <li><a class="source-link" href={nearbyPath(lang, other.slug)}>{other.name}</a></li>)}</ul>
+        <a class="source-link" href={nearbyPath(lang)}>{t("Semua wisata sekitar", "All nearby attractions")} ↗</a>
+      </section>
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+<style>
+  .detail-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); align-items: center; gap: 2rem; background: var(--green-pale); }
+  .detail-hero figure { margin: 0; }
+  .detail-hero img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .detail-hero figcaption { font-size: .8rem; margin-top: .5rem; }
+  .info { background: #fbf9f4; }
+  .info p { max-width: 76ch; margin-top: .65rem; }
+  .info h3 { margin-top: 1.4rem; font-size: 1.35rem; }
+  .info dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 1rem; background: var(--green-pale); }
+  dt { font-weight: 800; }
+  dd { margin: 0; }
+  .info ol, .info ul { padding-inline-start: 1.5rem; }
+  .info ol { list-style: decimal outside; }
+  .info ul { list-style: disc outside; }
+  .info summary { display: block; }
+  .info details p { padding-inline-start: 0; }
+  .map-frame iframe { border: 0; }
+</style>

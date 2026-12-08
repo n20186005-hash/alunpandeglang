@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { attractions, nearbyPath, type Language } from "../data/nearby";
+
+const { lang } = Astro.props as { lang: Language };
+const en = lang === "en";
+const title = en ? "Things to do near Alun-Alun Pandeglang" : "Wisata sekitar Alun-Alun Pandeglang";
+const description = en
+  ? "Find city landmarks, mountain trails, waterfalls, beaches and island trips in Pandeglang, Banten."
+  : "Temukan tempat bersejarah, jalur gunung, air terjun, pantai dan tujuan wisata pulau di Pandeglang, Banten.";
+const regions = [...new Set(attractions.map((place) => place.region))];
+---
+<BaseLayout {lang} title={title + " | Banten"} {description}>
+  <div class="site-shell">
+    <Header />
+    <main id="konten">
+      <section class="section">
+        <p class="eyebrow">Pandeglang · Banten</p>
+        <h1 class="section-title">{title}</h1>
+        <p class="section-intro">{description}</p>
+      </section>
+      {regions.map((region) => (
+        <section class="section">
+          <h2 class="section-title">{region}</h2>
+          <ul class="nearby-grid">
+            {attractions.filter((place) => place.region === region).map((place) => (
+              <li>
+                <a href={nearbyPath(lang, place.slug)}>
+                  <img src={place.image} alt="" loading="lazy" width="640" height="400" />
+                  <h3>{place.name}</h3>
+                  <p>{place[lang].intro}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </main>
+    <Footer />
+  </div>
+</BaseLayout>
+<style>
+  .nearby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+  .nearby-grid li { background: var(--green-pale); }
+  .nearby-grid a { display: block; height: 100%; }
+  .nearby-grid a:hover h3 { text-decoration: underline; }
+  .nearby-grid img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; }
+  .nearby-grid h3 { padding: 1rem 1rem 0; font-size: 1.35rem; }
+  .nearby-grid p { padding: .4rem 1rem 1rem; }
+</style>
