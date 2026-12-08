@@ -1300,5 +1300,261 @@
     },
     "hours": null,
     "notice": null
+  },
+  {
+    "slug": "pasar-labuan",
+    "name": "Pasar Labuan",
+    "location": "Labuan, Kecamatan Labuan",
+    "region": "Labuan",
+    "image": "/images/nearby/pasar-labuan.webp",
+    "photoSource": "https://www.tangselpos.id/detail/33121/pasar-labuan-dinilai-kumuh-dan-semrawut",
+    "source": "https://www.tangselpos.id/detail/33121/pasar-labuan-dinilai-kumuh-dan-semrawut",
+    "manager": null,
+    "id": {
+      "intro": "Pasar Labuan memperlihatkan kehidupan perdagangan sehari-hari di kota pesisir Pandeglang.",
+      "feature": "Lapak di sepanjang jalan dan kios di lorong pasar menjual kebutuhan dapur. Beri waktu untuk melihat buah musiman dan jajanan sebelum meneruskan perjalanan ke pantai.",
+      "arrival": "Masuk ke pusat Labuan melalui koridor utama dari Pandeglang. Minta pengemudi menurunkan Anda di luar ruas pasar yang padat dan berjalan menuju deretan kios.",
+      "route": [
+        "Temukan akses pejalan kaki",
+        "Jelajahi deretan buah dan kebutuhan dapur",
+        "Bertemu kembali di titik turun"
+      ],
+      "photo": "Potret susunan dagangan dari sisi lorong setelah meminta izin pedagang.",
+      "advice": "Siapkan uang pecahan kecil, jaga barang bawaan, dan jangan berhenti di tengah lorong saat ramai.",
+      "timing": "Datang pagi untuk melihat kegiatan jual beli sebelum perjalanan ke Panimbang.",
+      "access": "Bayar sesuai barang yang dibeli. Tanyakan harga per kantong atau per kilogram sebelum memilih.",
+      "stay": "Pilih penginapan di Labuan bila ingin mampir pagi-pagi sebelum menyusuri pesisir."
+    },
+    "en": {
+      "intro": "Pasar Labuan gives a view of daily trade in this coastal town in Pandeglang.",
+      "feature": "Roadside stalls and market aisles sell kitchen staples. Allow time to look for seasonal fruit and snacks before heading to the coast.",
+      "arrival": "Follow the main road into central Labuan from Pandeglang. Ask to be dropped off outside the congested market stretch and walk to the stalls.",
+      "route": [
+        "Find a pedestrian entrance",
+        "Browse fruit and kitchen staples",
+        "Meet back at the drop-off"
+      ],
+      "photo": "Photograph stall displays from the side of an aisle after asking the vendor.",
+      "advice": "Carry small notes, keep track of your belongings and avoid stopping in the middle of a busy aisle.",
+      "timing": "Visit in the morning to see the market in use before continuing to Panimbang.",
+      "access": "Pay for what you buy. Ask whether the price is per bag or per kilogram before choosing.",
+      "stay": "Stay in Labuan if you want an early stop before taking the coast road."
+    },
+    "hours": null,
+    "notice": null
+  },
+  {
+    "slug": "pantai-batako",
+    "name": "Pantai Batako",
+    "location": "Desa Teluk, Labuan",
+    "region": "Labuan",
+    "image": "/images/nearby/pantai-batako.webp",
+    "photoSource": "https://disway.id/read/655785/wisata-kuliner-di-pandeglang-tempat-makan-seafood-segar-di-pantai-batako",
+    "source": "https://disway.id/read/655785/wisata-kuliner-di-pandeglang-tempat-makan-seafood-segar-di-pantai-batako",
+    "manager": null,
+    "id": {
+      "intro": "Pantai Batako di Desa Teluk adalah persinggahan kuliner hasil laut di tepi kawasan nelayan Labuan.",
+      "feature": "Jadikan makan siang sebagai tujuan utama. Tanyakan hasil tangkapan yang tersedia dan pilih tempat duduk yang tidak menghalangi kegiatan nelayan.",
+      "arrival": "Dari pusat Labuan, menuju Desa Teluk dan pilih pin Wisata Kuliner Pantai Batako. Turun di akses warung, terpisah dari area bongkar ikan.",
+      "route": [
+        "Cari jalur menuju warung",
+        "Tanyakan pilihan ikan dan cara memasak",
+        "Lihat aktivitas pesisir dari area pengunjung"
+      ],
+      "photo": "Ambil foto hidangan dengan perahu sebagai latar dari bangku atau ruang makan terbuka.",
+      "advice": "Tanyakan harga ikan, cara timbang dan biaya memasak sebelum memesan. Jauhi jalur angkut nelayan.",
+      "timing": "Rencanakan singgah pada jam makan siang dan tanyakan jam layanan warung sebelum berangkat.",
+      "access": "Setiap warung menentukan harga hidangan dan cara pemesanan.",
+      "stay": "Labuan memudahkan kunjungan ke kuliner Desa Teluk dan perjalanan lanjutan ke Panimbang."
+    },
+    "en": {
+      "intro": "Pantai Batako in Teluk village is a seafood stop by Labuan’s fishing community.",
+      "feature": "Make lunch the main reason to visit. Ask what catch is available and sit somewhere clear of fishing activity.",
+      "arrival": "From central Labuan, head to Teluk village and select the Wisata Kuliner Pantai Batako pin. Use the food-stall approach, away from the fish unloading area.",
+      "route": [
+        "Find the approach to the food stalls",
+        "Ask what fish is available and how it is prepared",
+        "Observe the waterfront from the visitor area"
+      ],
+      "photo": "Photograph your meal with boats in the background from an outdoor seat.",
+      "advice": "Ask about fish prices, weighing and cooking charges before ordering. Keep clear of fish-handling routes.",
+      "timing": "Plan a lunchtime stop and check stall hours before setting out.",
+      "access": "Each stall sets its menu prices and ordering arrangements.",
+      "stay": "Labuan is convenient for both Teluk’s food stalls and the onward drive to Panimbang."
+    },
+    "hours": null,
+    "notice": null
+  },
+  {
+    "slug": "pantai-cipanon",
+    "name": "Pantai Cipanon",
+    "location": "Desa Tanjungjaya, Panimbang",
+    "region": "Panimbang",
+    "image": "/images/nearby/pantai-cipanon.webp",
+    "photoSource": "https://banten.pikiran-rakyat.com/wisata/pr-3277280909/asrinya-pantai-cipanon-pandeglang-bikin-betah-dan-tak-mau-pulang",
+    "source": "https://sisparnas.kemenpar.go.id/p/134616",
+    "manager": null,
+    "id": {
+      "intro": "Pantai Cipanon menawarkan hamparan pasir dan naungan pohon kelapa di pesisir Desa Tanjungjaya.",
+      "feature": "Datang untuk piknik dan berjalan sepanjang garis pasir. Jalur masuk Cipanon menjadi tujuan tersendiri saat menyusuri pesisir Panimbang.",
+      "arrival": "Dari Panimbang ikuti jalan menuju Tanjungjaya, lalu arahkan kendaraan ke akses Pantai Cipanon.",
+      "route": [
+        "Sepakati titik turun di pintu Cipanon",
+        "Susuri pasir jauh dari garis ombak",
+        "Istirahat di bawah pohon sebelum kembali"
+      ],
+      "photo": "Gunakan batang kelapa di tepi pantai untuk membingkai garis air.",
+      "advice": "Bawa air minum, pelindung matahari dan alas duduk. Ikuti tanda akses serta batas bermain di pesisir.",
+      "timing": "Sisparnas mencantumkan buka 24 jam. Untuk melihat jalur masuk dan garis ombak dengan jelas, datang saat terang.",
+      "access": "Sisparnas mencantumkan tiket masuk Rp15.000 dan tiket kemah Rp50.000 per orang. Pembayaran tunai di lokasi. Periksa tarif kendaraan dan harga saat tiba.",
+      "stay": "Cari penginapan di Panimbang atau Tanjungjaya sesuai rute perjalanan hari berikutnya."
+    },
+    "en": {
+      "intro": "Pantai Cipanon has sandy shoreline and coconut shade on the coast of Tanjungjaya village.",
+      "feature": "Come for a picnic and a walk along the sand. Cipanon has its own approach for a stop along the Panimbang coast.",
+      "arrival": "From Panimbang follow the road towards Tanjungjaya, then set your destination to the Pantai Cipanon entrance.",
+      "route": [
+        "Agree on a drop-off at the Cipanon entrance",
+        "Walk the sand clear of the surf",
+        "Rest under the trees before returning"
+      ],
+      "photo": "Frame the waterline between coconut trunks near the beach.",
+      "advice": "Bring drinking water, sun protection and a mat. Follow access signs and any limits on shore activities.",
+      "timing": "Sisparnas lists 24-hour access. Visit in daylight for a clear view of the approach and surf line.",
+      "access": "Sisparnas lists admission at Rp15,000 and camping at Rp50,000 per person. Pay cash on site and check vehicle charges and current prices on arrival.",
+      "stay": "Look in Panimbang or Tanjungjaya for accommodation suited to the following day’s route."
+    },
+    "hours": "00.00–24.00 WIB",
+    "notice": null,
+    "coordinates": [
+      -6.5137934,
+      105.6616404
+    ]
+  },
+  {
+    "slug": "mangrove-patikang",
+    "name": "Lembur Mangrove Patikang",
+    "location": "Kampung Patikang, Citeureup, Panimbang",
+    "region": "Panimbang",
+    "image": "/images/nearby/mangrove-patikang.webp",
+    "photoSource": "https://travel.kompas.com/read/2024/02/21/080800927/wisata-lembur-mangrove-patikang-di-banten--daya-tarik-harga-tiket-dan-jam",
+    "source": "https://jadesta.kemenpar.go.id/desa/lembur_mangrove_patikang",
+    "manager": "Pokdarwis Putri Gundul",
+    "id": {
+      "intro": "Jalur papan Patikang membawa pengunjung memasuki hutan bakau di Desa Citeureup.",
+      "feature": "Program wisata kampung berawal dari kegiatan warga dan kelompok sadar wisata. Dari jalur papan, perhatikan akar bakau yang menahan lumpur serta perubahan muka air di kanal.",
+      "arrival": "Masuk ke Desa Citeureup dari jalan utama Panimbang. Pilih pin Lembur Mangrove Patikang untuk menuju Kampung Patikang dan papan masuk jalur kayu.",
+      "route": [
+        "Mulai dari papan masuk Patikang",
+        "Ikuti jalur kayu dan amati akar bakau",
+        "Tanya pengurus tentang kegiatan edukasi bila tersedia"
+      ],
+      "photo": "Bingkai jalur kayu dengan tajuk bakau, dari tempat berpijak yang tidak menghalangi jalan.",
+      "advice": "Pakai alas kaki bergrip, beri jalan kepada rombongan lain, dan tetap di jalur agar akar tidak terinjak.",
+      "timing": "Datang saat terang. Jika ingin menyusuri sungai atau mengikuti kegiatan penanaman, atur jadwal dengan pengurus.",
+      "access": "Tanyakan tarif masuk, paket edukasi dan biaya perahu langsung kepada pengurus.",
+      "stay": "Panimbang menjadi titik bermalam praktis jika menggabungkan Patikang dengan pantai Tanjungjaya."
+    },
+    "en": {
+      "intro": "Patikang’s boardwalk leads visitors into the mangroves of Citeureup village.",
+      "feature": "The village tourism project grew out of work by residents and their tourism group. From the boardwalk, look for roots holding the mud in place and changing water levels in the channel.",
+      "arrival": "Turn into Citeureup from the main Panimbang road. Select Lembur Mangrove Patikang for the approach to Patikang hamlet and the signed boardwalk entrance.",
+      "route": [
+        "Start at the Patikang entrance sign",
+        "Follow the boardwalk and look at the mangrove roots",
+        "Ask staff about any education activities available that day"
+      ],
+      "photo": "Frame the boardwalk under the mangrove canopy from a spot that leaves the path clear.",
+      "advice": "Wear grippy footwear, give other groups room and stay on the walkway to protect the roots.",
+      "timing": "Come in daylight. Arrange river trips or planting activities with the village group in advance.",
+      "access": "Ask the village group about admission, education packages and boat charges.",
+      "stay": "Panimbang is a practical overnight base for combining Patikang with the Tanjungjaya beaches."
+    },
+    "hours": null,
+    "notice": null
+  },
+  {
+    "slug": "legon-guru-seaside",
+    "name": "Legon Guru Seaside",
+    "location": "Desa Cigorondong, Sumur",
+    "region": "Sumur",
+    "image": "/images/nearby/legon-guru-seaside.webp",
+    "photoSource": "https://orangeuntirta.com/2024/08/23/kelompok-37-kkm-untirta-sukses-resmikan-destinasi-wisata-legon-guru-seaside-di-desa-cigorondong/",
+    "source": "https://orangeuntirta.com/2024/08/23/kelompok-37-kkm-untirta-sukses-resmikan-destinasi-wisata-legon-guru-seaside-di-desa-cigorondong/",
+    "manager": null,
+    "id": {
+      "intro": "Legon Guru Seaside adalah tempat singgah di tepi laut Desa Cigorondong, Kecamatan Sumur.",
+      "feature": "Destinasi ini diperkenalkan pada 2024 lewat kegiatan mahasiswa Universitas Sultan Ageng Tirtayasa bersama warga. Gunakan persinggahan untuk menikmati garis pantai berbatu dari darat.",
+      "arrival": "Ikuti jalan menuju Desa Cigorondong di Kecamatan Sumur. Gunakan pencarian Legon Guru Seaside dan tanyakan akses terakhir kepada warga di desa.",
+      "route": [
+        "Kenali awal akses dari desa",
+        "Lihat pesisir dari pijakan yang rata",
+        "Kembali ke jalan desa sebelum gelap"
+      ],
+      "photo": "Gunakan bebatuan di depan dan garis laut di belakang, dari posisi di atas jangkauan ombak.",
+      "advice": "Bawa air dan alas kaki yang menutup kaki. Tetap di darat jika ombak mencapai batu yang akan dilalui.",
+      "timing": "Datang saat terang. Periksa cuaca dan kondisi pasang sebelum berjalan di tepi laut.",
+      "access": "Ikuti akses yang ditunjukkan warga dan periksa petunjuk pengunjung saat tiba.",
+      "stay": "Menginap di sekitar Sumur memberi waktu untuk kembali sebelum malam dan meneruskan perjalanan ke Tamanjaya esok hari."
+    },
+    "en": {
+      "intro": "Legon Guru Seaside is a waterfront stop in Cigorondong village, Sumur district.",
+      "feature": "The destination was launched in 2024 through a project involving Sultan Ageng Tirtayasa University students and residents. Use the stop to take in the rocky shoreline from land.",
+      "arrival": "Follow the road into Cigorondong village in Sumur district. Search for Legon Guru Seaside and ask residents about the final approach.",
+      "route": [
+        "Locate the village approach",
+        "View the shore from level footing",
+        "Return to the village road before dark"
+      ],
+      "photo": "Frame the rocks in the foreground and the sea behind from above the reach of the waves.",
+      "advice": "Bring water and closed shoes. Stay back if waves reach the rocks you would need to cross.",
+      "timing": "Visit in daylight and check weather and tide conditions before walking the shoreline.",
+      "access": "Use the approach indicated by locals and check visitor notices on arrival.",
+      "stay": "Staying around Sumur gives you time to return before dark and continue to Tamanjaya the next day."
+    },
+    "hours": null,
+    "notice": null
+  },
+  {
+    "slug": "pesisir-tamanjaya",
+    "name": "Pesisir Tamanjaya",
+    "location": "Desa Tamanjaya, Sumur",
+    "region": "Sumur",
+    "image": "/images/nearby/pesisir-tamanjaya.webp",
+    "photoSource": "https://www.kompas.id/artikel/menjemput-pagi-di-pesisir-kampung-taman-jaya",
+    "source": "https://www.kompas.id/artikel/menjemput-pagi-di-pesisir-kampung-taman-jaya",
+    "manager": null,
+    "id": {
+      "intro": "Pesisir Tamanjaya memperlihatkan perahu nelayan dan kehidupan kampung di dekat Ujung Kulon.",
+      "feature": "Jadikan kampung sebagai pemberhentian darat. Perahu yang bersandar dan kegiatan warga di pagi hari memberi gambaran pesisir sebelum perjalanan ke taman nasional.",
+      "arrival": "Ikuti jalan dari pusat Sumur ke Desa Tamanjaya. Cari jalur umum ke pesisir melalui kampung dan tanyakan tempat berhenti yang tidak mengganggu lalu lintas.",
+      "route": [
+        "Masuk ke kampung melalui jalan umum",
+        "Lihat perahu dari tepian yang terbuka",
+        "Kembali ke jalan utama atau lanjutkan ke titik temu yang sudah disepakati"
+      ],
+      "photo": "Cari cahaya pagi pada haluan perahu dari tepian yang boleh diakses.",
+      "advice": "Jaga jarak dari jaring, tali tambat dan perahu yang sedang dinaikkan atau diturunkan.",
+      "timing": "Pagi cocok untuk melihat kegiatan pesisir. Jika ada perjalanan lanjutan, sisakan waktu untuk mencapai titik temu.",
+      "access": "Jalan kampung dapat digunakan sesuai petunjuk setempat. Sepakati biaya terpisah jika menyewa perahu.",
+      "stay": "Cari kamar di Tamanjaya atau Sumur berdasarkan alamat titik temu perjalanan berikutnya."
+    },
+    "en": {
+      "intro": "The Tamanjaya waterfront offers a look at fishing boats and village life near Ujung Kulon.",
+      "feature": "Make the village a mainland stop. Moored boats and morning activity give a sense of the coast before a trip into the national park.",
+      "arrival": "Follow the road from central Sumur to Tamanjaya village. Find a public village lane to the waterfront and ask where to stop without blocking traffic.",
+      "route": [
+        "Enter the village on the public road",
+        "View the boats from an open shore approach",
+        "Return to the main road or continue to your agreed meeting point"
+      ],
+      "photo": "Look for morning light on the bows from the publicly accessible shore.",
+      "advice": "Stay clear of nets, mooring lines and boats being loaded or unloaded.",
+      "timing": "Morning suits a look at the waterfront activity. Leave time to reach your meeting point if you have an onward trip.",
+      "access": "Use village roads as locally directed. Agree a separate price if hiring a boat.",
+      "stay": "Choose a room in Tamanjaya or Sumur based on the meeting point for your next trip."
+    },
+    "hours": null,
+    "notice": null
   }
 ]

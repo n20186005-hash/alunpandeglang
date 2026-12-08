@@ -8,8 +8,11 @@ const { lang, place } = Astro.props as { lang: Language; place: typeof attractio
 const t = (id: string, en: string) => lang === "id" ? id : en;
 const copy = place[lang];
 const path = nearbyPath(lang, place.slug);
-const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${place.name}, ${place.location}, Pandeglang, Banten`);
-const mapEmbed = "https://maps.google.com/maps?output=embed&q=" + encodeURIComponent(`${place.name}, ${place.location}, Pandeglang, Banten`);
+const placeQuery = encodeURIComponent(`${place.name}, ${place.location}, Pandeglang, Banten`);
+const mapQuery = place.coordinates ? encodeURIComponent(place.coordinates.join(",")) : placeQuery;
+const reviews = "https://www.google.com/maps/search/?api=1&query=" + placeQuery;
+const map = "https://www.google.com/maps/search/?api=1&query=" + mapQuery;
+const mapEmbed = "https://maps.google.com/maps?output=embed&q=" + mapQuery;
 const ratingsLabel = t("Lihat ulasan pengunjung di Google Maps", "See visitor reviews on Google Maps");
 const nearby = attractions.filter((other) => other.region === place.region && other.slug !== place.slug).slice(0, 4);
 const faq = [
@@ -27,6 +30,7 @@ const schema = {
   url: new URL(path, Astro.site).href,
   image: new URL(place.image, Astro.site).href,
   hasMap: map,
+  geo: place.coordinates ? { "@type": "GeoCoordinates", latitude: place.coordinates[0], longitude: place.coordinates[1] } : undefined,
   address: { "@type": "PostalAddress", addressLocality: place.location, addressRegion: "Banten", addressCountry: "ID" },
 };
 ---
@@ -42,7 +46,7 @@ const schema = {
           <p class="section-intro">{copy.intro}</p>
           {place.notice && <p>{t("Balai taman nasional menerbitkan pengumuman penutupan Pulau Handeuleum pada 29 Oktober 2025. Cek status akses terbaru sebelum memesan perahu.", "The national park issued a closure notice for Handeuleum Island on 29 October 2025. Check current access before booking a boat.")} <a class="source-link" href={place.notice}>{t("Pengumuman Balai", "Park notice")} ↗</a></p>}
           {place.hours && <p>{place.hours}</p>}
-          <p><a class="source-link" href="#map">{t("Lokasi dan rute", "Location and directions")} ↗</a> · <a class="source-link" href={map}>{ratingsLabel} ↗</a></p>
+          <p><a class="source-link" href="#map">{t("Lokasi dan rute", "Location and directions")} ↗</a> · <a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
         </div>
         <figure>
           <img src={place.image} alt={place.name} fetchpriority="high" width="960" height="640" />
@@ -69,7 +73,7 @@ const schema = {
         <h3>{t("Persiapan dan aturan kunjungan", "What to bring and visitor rules")}</h3><p>{copy.advice}</p>
         <h3>{t("Tips foto", "Photo ideas")}</h3><p>{copy.photo}</p>
         <h3>{t("Menginap", "Where to stay")}</h3><p>{copy.stay}</p>
-        <h3>{t("Ulasan pengunjung", "Visitor reviews")}</h3><p><a class="source-link" href={map}>{ratingsLabel} ↗</a></p>
+        <h3>{t("Ulasan pengunjung", "Visitor reviews")}</h3><p><a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
       </section>
       <section id="map" class="section map-section">
         <div>
