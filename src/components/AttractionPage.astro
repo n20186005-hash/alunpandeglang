@@ -3,12 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import { coast } from "../data/coastal-guide";
+import { firstBatch } from "../data/first-batch-guide";
 import { attractions, nearbyPath, type Language } from "../data/nearby";
 
 const { lang, place } = Astro.props as { lang: Language; place: typeof attractions[number] };
 const t = (id: string, en: string) => lang === "id" ? id : en;
 const copy = place[lang];
 const detail = coast[place.slug];
+const guide = firstBatch[place.slug];
 const local = (value: readonly [string, string]) => value[lang === "id" ? 0 : 1];
 const path = nearbyPath(lang, place.slug);
 const placeQuery = encodeURIComponent(`${detail?.mapName ?? place.name}, ${place.location}, Pandeglang, Banten`);
@@ -24,6 +26,7 @@ const faq = [
   [t("Kapan sebaiknya datang?", "When should I go?"), copy.timing],
   [t("Apa yang perlu disiapkan?", "What should I bring or arrange?"), copy.advice],
   [t("Di mana sebaiknya menginap?", "Where should I stay?"), copy.stay],
+  ...(guide ? [[local(guide[2]), local(guide[3])]] : []),
   ...(detail?.faq.map(({ question, answer }) => [local(question), local(answer)]) ?? []),
 ];
 const schema = {
@@ -50,17 +53,17 @@ const schema = {
           <p class="section-intro">{copy.intro}</p>
           {place.notice && <p>{t("Balai taman nasional menerbitkan pengumuman penutupan Pulau Handeuleum pada 29 Oktober 2025. Cek status akses terbaru sebelum memesan perahu.", "The national park issued a closure notice for Handeuleum Island on 29 October 2025. Check current access before booking a boat.")} <a class="source-link" href={place.notice}>{t("Pengumuman Balai", "Park notice")} ↗</a></p>}
           {place.hours && <p>{place.hours}</p>}
-          <p><a class="source-link" href="#map">{detail ? t(`Peta ${place.name}`, `Map of ${place.name}`) : t("Lokasi dan rute", "Location and directions")} ↗</a> · <a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
+          <p><a class="source-link" href="#map">{t(`Peta ${place.name}`, `Map of ${place.name}`)} ↗</a> · <a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
         </div>
         <figure>
           <img src={place.image} alt={place.name} fetchpriority="high" width="960" height="640" />
           <figcaption><a href={place.photoSource}>{t("Sumber foto", "Photo source")} ↗</a></figcaption>
         </figure>
       </section>
-      {detail && <section class="section info management" aria-labelledby="management-title">
+      {(detail || guide) && <section class="section info management" aria-labelledby="management-title">
         <h2 class="section-title" id="management-title">{t(`Tentang ${place.name}`, `About ${place.name}`)}</h2>
-        <p>{local(detail.management)}</p>
-        <p><a class="source-link" href={detail.managementSource}>{t("Sumber informasi pengelolaan", "Source for management and access")} ↗</a></p>
+        <p>{local(detail?.management ?? guide![0])}</p>
+        <p><a class="source-link" href={detail?.managementSource ?? place.source}>{t("Sumber informasi pengelolaan", "Source for management and access")} ↗</a></p>
       </section>}
       <section class="section info">
         <h2 class="section-title">{t("Rencanakan kunjungan", "Plan your visit")}</h2>
@@ -86,7 +89,7 @@ const schema = {
       </section>
       <section class="section info">
         <h2 class="section-title">{t("Daya tarik dan rute", "Highlights and route")}</h2>
-        {detail && <><h3>{t("Latar belakang dan pengalaman", "Background and experience")}</h3><p>{local(detail.experience)}</p></>}
+        {(detail || guide) && <><h3>{t("Latar belakang dan pengalaman", "Background and experience")}</h3><p>{local(detail?.experience ?? guide![1])}</p></>}
         <h3>{t("Urutan kunjungan", "Suggested route")}</h3>
         <ol>{copy.route.map((step) => <li>{step}</li>)}</ol>
         <h3>{t("Persiapan dan aturan kunjungan", "What to bring and visitor rules")}</h3><p>{copy.advice}</p>
@@ -102,7 +105,7 @@ const schema = {
         <div>
           <h2 class="section-title">{t("Peta dan arah", "Map and directions")}</h2>
           <p class="section-intro">{place.name} · {place.location}, Pandeglang, Banten</p>
-          <a class="button-primary" href={map}>{detail ? t(`Buka ${place.name} di Google Maps`, `Open ${place.name} in Google Maps`) : t("Buka Google Maps", "Open Google Maps")} ↗</a>
+          <a class="button-primary" href={map}>{t(`Buka ${place.name} di Google Maps`, `Open ${place.name} in Google Maps`)} ↗</a>
         </div>
         <div class="map-frame"><iframe title={`${t("Peta", "Map of")} ${place.name}`} src={mapEmbed} loading="lazy" width="600" height="450" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       </section>
