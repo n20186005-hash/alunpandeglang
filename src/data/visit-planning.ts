@@ -65,11 +65,7 @@ const publishedFees: Record<string, Translation | undefined> = {
   "curug-putri-carita": ["Jadesta mencantumkan harga mulai Rp75.000.", "Indonesia’s tourism village directory lists prices from Rp75,000."],
 };
 
-const ratings: Record<string, { score: number; count: number; source: string } | undefined> = {
-  "cas-water-park": { score: 4.2, count: 5682, source: "https://restaurantguru.com/CAS-Water-Park-Cikole-Pandeglang" },
-};
-
 export function visitPlanning(slug: string) {
   const [type, duration] = planning[slug];
-  return { type: types[type], duration, publishedFee: publishedFees[slug], rating: ratings[slug] };
+  return { type: types[type], duration, publishedFee: publishedFees[slug] };
 }

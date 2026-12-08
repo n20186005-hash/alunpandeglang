@@ -1,0 +1,138 @@
+{
+  "gunung-karang": {
+    "score": 4.2,
+    "count": 1158,
+    "listing": "Gunung Karang",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/CgsIwf2Uh7TxzLPBARAB?rp=OAHCAhwiGg0AAAxCEhMIs9e_hbWniQMVLGNvBB2-WAAp&ts=CAESCgoCCAMKAggDEAAaIAoCGgASGhIUCgcI6g8QCBgMEgcI6g8QCBgNGAEyAhAAKgkKBToDVVNEGgA",
+    "checked": "2026-12-08"
+  },
+  "cikoromoy": {
+    "score": 4.1,
+    "count": 4631,
+    "listing": "Wisata Alam Cikoromoy",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/CgsIwf2Uh7TxzLPBARAB?rp=OAHCAhwiGg0AAAxCEhMIs9e_hbWniQMVLGNvBB2-WAAp&ts=CAESCgoCCAMKAggDEAAaIAoCGgASGhIUCgcI6g8QCBgMEgcI6g8QCBgNGAEyAhAAKgkKBToDVVNEGgA",
+    "checked": "2026-12-08"
+  },
+  "gunung-pulosari": {
+    "score": 4.5,
+    "count": 344,
+    "listing": "Pulosari",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/CgoIs5T2yqyY7PssEAE?ap=MAA&rp=OAFIAg&ts=CAEaIAoCGgASGhIUCgcI6g8QCRgREgcI6g8QCRgSGAEyAhAAKgkKBToDVVNEGgA",
+    "checked": "2026-12-08"
+  },
+  "pantai-daplangu": {
+    "score": 4.6,
+    "count": 371,
+    "listing": "Pantai Daplangu Sumur Pandeglang",
+    "provider": "Google Travel",
+    "source": "https://www.google.com.my/travel/hotels/entity/CgoIhqXrn-fR1ftJEAE?rp=OAHCAhwiGg0AAJBBEhMI5eqpq7jFigMVbAWHAx0H9xr6&ts=CAEaBAoCGgAqBAoAGgA",
+    "checked": "2026-12-08"
+  },
+  "pantai-carita": {
+    "score": 4.3,
+    "count": 1961,
+    "listing": "Carita Beach",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/ChkIpf341Nz4pIQGGg0vZy8xMW43YjFfYmduEAE?ap=MAA&g2lb=4181926%2C4208993%2C4209586%2C4207631%2C4215556%2C4219394%2C4220469&gl=id&gsas=1&hl=en&rp=OAE&ts=CAEaIAoCGgASGhIUCgcI6g8QCRgREgcI6g8QCRgSGAEyAhAAKgkKBToDSURSGgA&un=1",
+    "checked": "2026-12-08"
+  },
+  "curug-putri-carita": {
+    "score": 4.7,
+    "count": 515,
+    "listing": "Curug Putri Carita",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/ChkIpf341Nz4pIQGGg0vZy8xMW43YjFfYmduEAE?ap=MAA&g2lb=4181926%2C4208993%2C4209586%2C4207631%2C4215556%2C4219394%2C4220469&gl=id&gsas=1&hl=en&rp=OAE&ts=CAEaIAoCGgASGhIUCgcI6g8QCRgREgcI6g8QCRgSGAEyAhAAKgkKBToDSURSGgA&un=1",
+    "checked": "2026-12-08"
+  },
+  "curug-cimanggung": {
+    "score": 4.7,
+    "count": 201,
+    "listing": "Curug Cimanggung",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/ChoIorHC5--Rx4WIARoNL2cvMTFsaDNkYmpfcRAB?ap=ugEGcHJpY2Vz&q=Pandeglang&qs=OAA&rp=OAGKAgpQYW5kZWdsYW5nwgIcIhoNAABAQRITCNytxYWs24YDFdcpGQAdQAQHYA&ts=CAEaBAoCGgAqBAoAGgA",
+    "checked": "2026-12-08"
+  },
+  "tanjung-lesung": {
+    "score": 4.4,
+    "count": 2500,
+    "listing": "Pantai Tanjung Lesung",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/ChkIvIm7mfvmocc2Gg0vZy8xMWYxdGR6Zm00EAE?ap=MAC6AQZwcmljZXOIAQE&rp=OAFIAg&ts=CAEaIAoCGgASGhIUCgcI6g8QCRgREgcI6g8QCRgSGAEyAhAAKgkKBToDVVNEGgA",
+    "checked": "2026-12-08"
+  },
+  "pantai-batu-hideung": {
+    "score": 4.5,
+    "count": 398,
+    "listing": "Pantai Batu Hideung Pandeglang Banten",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/ChkIvIm7mfvmocc2Gg0vZy8xMWYxdGR6Zm00EAE?ap=MAC6AQZwcmljZXOIAQE&rp=OAFIAg&ts=CAEaIAoCGgASGhIUCgcI6g8QCRgREgcI6g8QCRgSGAEyAhAAKgkKBToDVVNEGgA",
+    "checked": "2026-12-08"
+  },
+  "pulau-liwungan": {
+    "score": 4.4,
+    "count": 110,
+    "listing": "Pulau Liwungan",
+    "provider": "Google Travel",
+    "source": "https://www.google.com.my/travel/hotels/entity/ChkItNbJ5-nnhZhxGg0vZy8xMWMweHBqaGJ2EAE",
+    "checked": "2026-12-08"
+  },
+  "pulau-oar": {
+    "score": 4.6,
+    "count": 127,
+    "listing": "Pulau Oar",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/CgoItIaDyqP6usAzEAE?q=Banten&qs=OAA&ts=CAEaBAoCGgAqBAoAGgA",
+    "checked": "2026-12-08"
+  },
+  "pulau-umang": {
+    "score": 4.2,
+    "count": 145,
+    "listing": "Pulau Umang",
+    "provider": "Google Travel",
+    "source": "https://www.google.com.my/travel/hotels/entity/CgoIhqXrn-fR1ftJEAE?rp=OAHCAhwiGg0AAJBBEhMI5eqpq7jFigMVbAWHAx0H9xr6&ts=CAEaBAoCGgAqBAoAGgA",
+    "checked": "2026-12-08"
+  },
+  "pulau-handeuleum": {
+    "score": 4.6,
+    "count": 54,
+    "listing": "Pulau Handeuleum",
+    "provider": "Google Travel",
+    "source": "https://www.google.com.my/travel/hotels/entity/CgoIhqXrn-fR1ftJEAE?rp=OAHCAhwiGg0AAJBBEhMI5eqpq7jFigMVbAWHAx0H9xr6&ts=CAEaBAoCGgAqBAoAGgA",
+    "checked": "2026-12-08"
+  },
+  "mangrove-patikang": {
+    "score": 4.9,
+    "count": 18,
+    "listing": "Lembur Mangrove Patikang",
+    "provider": "Google Travel",
+    "source": "https://www.google.co.id/travel/hotels/entity/ChkI9uuN4ZyfmMlwGg0vZy8xMWJjN3BmM3YzEAE",
+    "checked": "2026-12-08"
+  },
+  "pantai-batako": {
+    "score": 4.4,
+    "count": 880,
+    "listing": "Wisata kuliner batako",
+    "provider": "Top-Rated.online",
+    "source": "https://www.top-rated.online/cities/Teluk/place/p/18120145/Wisata%2Bkuliner%2Bbatako",
+    "checked": "2026-12-08"
+  },
+  "makam-syekh-mansyur": {
+    "score": 4.6,
+    "count": 199,
+    "listing": "Makam Syekh Maulana Manshuruddin Cikadueun",
+    "provider": "Top-Rated.online",
+    "source": "https://www.top-rated.online/cities/Palanyar/place/p/16592556/Makam+Syekh+Maulana+Manshuruddin+Cikadueun",
+    "checked": "2026-12-08"
+  },
+  "cas-water-park": {
+    "score": 4.2,
+    "count": 5682,
+    "listing": "CAS Water Park Cikole",
+    "provider": "Restaurant Guru",
+    "source": "https://restaurantguru.com/CAS-Water-Park-Cikole-Pandeglang",
+    "checked": "2026-12-08"
+  }
+}

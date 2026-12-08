@@ -4,6 +4,7 @@ import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import { coast } from "../data/coastal-guide";
 import { visitPlanning } from "../data/visit-planning";
+import reviewSnapshots from "../data/google-review-snapshots.json";
 import { firstBatch } from "../data/first-batch-guide";
 import { attractions, nearbyPath, type Language } from "../data/nearby";
 
@@ -13,14 +14,20 @@ const copy = place[lang];
 const detail = coast[place.slug];
 const guide = firstBatch[place.slug];
 const plan = visitPlanning(place.slug);
+const rating = reviewSnapshots[place.slug as keyof typeof reviewSnapshots];
 const local = (value: readonly [string, string]) => value[lang === "id" ? 0 : 1];
 const path = nearbyPath(lang, place.slug);
 const placeQuery = encodeURIComponent(`${detail?.mapName ?? place.name}, ${place.location}, Pandeglang, Banten`);
 const mapQuery = place.coordinates ? encodeURIComponent(place.coordinates.join(",")) : placeQuery;
-const reviews = "https://www.google.com/maps/search/?api=1&query=" + placeQuery;
+const reviewQuery = rating
+  ? encodeURIComponent(`${rating.listing}, ${place.location}, Pandeglang, Banten`)
+  : placeQuery;
+const reviews = "https://www.google.com/maps/search/?api=1&query=" + reviewQuery;
 const map = "https://www.google.com/maps/search/?api=1&query=" + mapQuery;
 const mapEmbed = "https://maps.google.com/maps?output=embed&q=" + mapQuery;
-const ratingText = plan.rating && `${plan.rating.score.toLocaleString(lang === "id" ? "id-ID" : "en-US")}/5 · ${plan.rating.count.toLocaleString(lang === "id" ? "id-ID" : "en-US")} ${t("ulasan", "reviews")}`;
+const reviewLocale = lang === "id" ? "id-ID" : "en-GB";
+const ratingText = rating && `${rating.score.toLocaleString(reviewLocale)}/5 · ${rating.count.toLocaleString(reviewLocale)} ${t("ulasan", "reviews")}`;
+const checkedDate = rating && new Intl.DateTimeFormat(reviewLocale, { dateStyle: "long", timeZone: "UTC" }).format(new Date(rating.checked));
 const ratingsLabel = t("Lihat ulasan pengunjung di Google Maps", "See visitor reviews on Google Maps");
 const nearby = attractions.filter((other) => other.region === place.region && other.slug !== place.slug).slice(0, 4);
 const faq = [
@@ -107,7 +114,7 @@ const schema = {
         </figure>)}
         <h3>{t("Menginap", "Where to stay")}</h3><p>{copy.stay}</p>
         <h3 id="reviews">{t("Ulasan pengunjung", "Visitor reviews")}</h3>
-        {plan.rating && <p>{ratingText} · <a class="source-link" href={plan.rating.source}>{t("Data Google yang ditampilkan Restaurant Guru, diakses 8 Desember 2026", "Google data displayed by Restaurant Guru, accessed 8 December 2026")} ↗</a></p>}
+        {rating && <p>{ratingText} · <a class="source-link" href={rating.source}>{t(`Data Google Maps via ${rating.provider}`, `Google Maps data via ${rating.provider}`)} ↗</a> · {t("Diakses", "Accessed")} <time datetime={rating.checked}>{checkedDate}</time></p>}
         <p><a class="source-link" href={reviews}>{ratingsLabel} ↗</a></p>
       </section>
       <section id="map" class="section map-section">
