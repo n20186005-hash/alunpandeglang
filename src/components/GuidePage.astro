@@ -36,7 +36,7 @@ const attractionJsonLd = {
 };
 const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) };
 ---
-<BaseLayout lang={lang} pathname={path} title={SITE_NAME[lang]} description={t("Ruang terbuka publik di pusat Pandeglang, Banten. Lihat lokasi, catatan Maps bertanggal, konteks kegiatan, akses dan tips kunjungan singkat dalam satu panduan nirlaba.", "The public town square in Pandeglang, Banten, Indonesia. Find the location, dated Maps listing, civic-event context, access and short-visit tips in one independent guide.")}>
+<BaseLayout lang={lang} pathname={path} title={SITE_NAME[lang]} description={t("Ruang terbuka publik di pusat Pandeglang, Banten. Lihat lokasi, catatan Maps bertanggal, konteks kegiatan, akses dan tips kunjungan singkat dalam satu panduan independen.", "The public town square in Pandeglang, Banten, Indonesia. Find the location, dated Maps listing, civic-event context, access and short-visit tips in one independent guide.")}>
   <Fragment slot="head"><script is:inline type="application/ld+json" set:html={JSON.stringify([attractionJsonLd, faqJsonLd])}></script></Fragment>
   <div class="site-shell">
     <Header />
@@ -45,7 +45,7 @@ const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
         <div class="hero-copy">
           <p class="eyebrow reveal">Pandeglang · Banten · Indonesia</p>
           <h1 id="guide-title" class="reveal">{t("Alun-Alun Pandeglang, Banten.", "Alun-Alun Pandeglang, Banten.")}</h1>
-          <p class="hero-lede reveal">{t("Panduan nirlaba ini membantu Anda tiba dengan lebih siap, memahami konteks ruang publik, dan membuat keputusan perjalanan tanpa rekomendasi komersial.", "This non-profit guide helps you arrive prepared, understand the public-space context and make travel decisions without commercial recommendations.")}</p>
+          <p class="hero-lede reveal">{t("Panduan independen ini membantu Anda tiba dengan lebih siap, memahami konteks ruang publik, dan membuat keputusan perjalanan tanpa rekomendasi komersial.", "This independent guide helps you arrive prepared, understand the public-space context and make travel decisions without commercial recommendations.")}</p>
           <div class="hero-actions reveal"><a class="button-primary" href="#arrival">{t("Rencanakan kunjungan", "Plan your visit")} <span aria-hidden="true">↓</span></a><a class="button-quiet" href="#map">{t("Buka peta", "Open map")}</a></div>
           <div class="hero-meta"><a href="https://maps.app.goo.gl/pJAYMC46WkNCCuYm6">★ 4.4/5 · 8,624 {t("ulasan", "reviews")} · {t("Maps, 19 Oktober 2026", "Maps, 19 October 2026")}</a><span> · </span><span>{t("Buka 24 jam menurut Maps; periksa akses setempat", "Open 24 hours according to Maps; check local access")}</span><span> · </span><span>{t("Kunjungan ringkas", "Short visit")}</span><b>30–60 {t("menit", "minutes")}</b><span>·</span><span>{t("Pemeriksaan lokal dianjurkan", "Local checks recommended")}</span></div>
         </div>

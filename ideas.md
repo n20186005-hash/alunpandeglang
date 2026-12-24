@@ -23,7 +23,7 @@ Editorial tropical civic modernism: tata letak seperti halaman panduan lapangan 
 1. Informasi harus dapat dipindai cepat, tetapi tetap mengundang pembaca tinggal lebih lama melalui kisah tempat.
 2. Foto asli menjadi bukti suasana dan tidak diperlakukan sebagai dekorasi generik.
 3. Bentuk arsitektural sederhana—garis, lengkung atap, blok koordinat—mengganti kartu-kartu UI seragam.
-4. Kesan ramah dan sipil: nirlaba, netral, jelas tentang batas informasi.
+4. Kesan ramah dan sipil: independen, netral, jelas tentang batas informasi.
 
 ### Filsafat Warna
 Hijau daun **Hijau Kananga** sebagai warna tanda situs, disandingkan dengan putih gading yang menyerupai kertas panduan, arang hangat untuk teks, dan aksen tanah liat. Palet ini menyampaikan taman kota di iklim Banten tanpa mengandalkan efek neon atau gradien sintetis.
@@ -46,7 +46,7 @@ Elemen masuk melalui opacity dan transformasi vertikal pendek dengan jeda 45–7
 Judul menggunakan **DM Serif Display** untuk menyampaikan bobot tempat dan cerita; teks isi serta UI menggunakan **Manrope** untuk informasi perjalanan yang jernih. Judul besar rapat dan berkarakter, metadata kecil memakai huruf kapital dengan pelacakan lebar.
 
 ### Esensi Merek
-**Panduan nirlaba untuk mengenali, merencanakan, dan menghormati Alun-Alun Pandeglang sebagai ruang publik.**  
+**Panduan independen untuk mengenali, merencanakan, dan menghormati Alun-Alun Pandeglang sebagai ruang publik.**  
 Kepribadian: membumi, teliti, ramah.
 
 ### Suara Merek

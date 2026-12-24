@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Panduan pengunjung nirlaba untuk Alun-Alun Pandeglang.",
+  "description": "Panduan pengunjung independen untuk Alun-Alun Pandeglang.",
   "packageManager": "pnpm@11.22.0",
   "engines": {
     "node": "22.13.0",
